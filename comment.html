@@ -3,137 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lusama Family</title>
+  <title>Comments - Lusama Family</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background: #f5f5f5; color: #333; }
-    
-    /* HEADER & MENU */
-    header { background: #1a1a2e; color: white; padding: 20px 0; text-align: center; }
-    header h1 { font-size: 2.5rem; }
-    nav { background: #16213e; padding: 15px; }
-    nav ul { list-style: none; display: flex; justify-content: center; gap: 30px; }
-    nav a { color: white; text-decoration: none; font-weight: bold; }
-    nav a:hover { color: #0f3460; }
-    
-    /* HERO */
-    .hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1500x400'); 
-            background-size: cover; color: white; text-align: center; padding: 80px 20px; }
-    .hero h2 { font-size: 2rem; margin-bottom: 10px; }
-    
-    /* COMMENTS SECTION */
-    .container { max-width: 800px; margin: 40px auto; padding: 20px; background: white; border-radius: 10px; }
-    .comment-form { margin-bottom: 30px; }
-    .comment-form input, .comment-form textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
-    .comment-form button { background: #1a1a2e; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; }
-    .comment-form button:hover { background: #0f3460; }
-    
-    .comment { background: #f9f9f9; padding: 15px; margin: 15px 0; border-left: 4px solid #1a1a2e; border-radius: 5px; }
-    .comment .meta { font-weight: bold; color: #1a1a2e; margin-bottom: 5px; }
-    .reply-btn { font-size: 0.9rem; color: #0f3460; cursor: pointer; margin-top: 8px; }
-    .replies { margin-left: 30px; margin-top: 10px; }
-    
-    /* FOOTER */
-    footer { background: #1a1a2e; color: white; padding: 40px 20px; margin-top: 50px; }
-    .footer-content { max-width: 1000px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-    .footer-content h4 { margin-bottom: 15px; }
-    .footer-content a { color: #ccc; text-decoration: none; display: block; margin: 8px 0; }
-    .footer-content a:hover { color: white; }
-    .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #333; margin-top: 20px; }
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
+    .container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+    h1 { text-align: center; color: #0f3460; }
+    .menu { text-align: center; margin-bottom: 20px; }
+    .menu a { margin: 0 10px; text-decoration: none; color: #0f3460; font-weight: bold; }
+    .comment-form input, .comment-form textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+    .comment-form button { background: #0f3460; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    .comment { background: #f9f9f9; padding: 15px; margin: 10px 0; border-left: 3px solid #0f3460; border-radius: 5px; }
+    .meta { font-size: 12px; color: #555; margin-bottom: 5px; }
+    .reply-btn { font-size: 12px; color: #0f3460; cursor: pointer; }
+    .replies { margin-left: 20px; border-left: 2px dashed #ccc; padding-left: 10px; }
   </style>
 </head>
 <body>
-
-  <!-- HEADER + MENU -->
-  <header>
-    <h1>Lusama Family</h1>
-  </header>
-  <nav>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="info.html">Info</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="comment.html">Comments</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO HEADER -->
-  <section class="hero">
-    <h2>Lusama Family Website</h2>
-    <p>Welcome to our community. Share your thoughts below!</p>
-  </section>
-
-  <!-- COMMENTS SECTION -->
   <div class="container">
-    <h2>Community Comments</h2>
-    
-    <!-- POST COMMENT FORM -->
-    <div class="comment-form">
-      <h3>Post a Comment</h3>
-      <form id="comment-form">
-        <input type="text" id="name" placeholder="Your Name" required>
-        <textarea id="message" rows="4" placeholder="Write your comment..." required></textarea>
-        <input type="hidden" id="parentId" value="">
-        <button type="submit">Post Comment</button>
-      </form>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="comment.html">Comments</a>
     </div>
 
-    <!-- DISPLAY COMMENTS -->
+    <h1>Family Comments 💬</h1>
+    
+    <form class="comment-form" onsubmit="addComment(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <textarea id="message" placeholder="Write your comment..." rows="4" required></textarea>
+      <input type="hidden" id="parentId" value="">
+      <button type="submit">Post Comment</button>
+      <p id="replyingTo" style="color:#0f3460; display:none;"></p>
+    </form>
+
     <div id="comments-list">
-      <p>Loading comments...</p>
+      Loading comments...
     </div>
   </div>
-
-  <!-- HERO FOOTER -->
-  <footer>
-    <div class="footer-content">
-      <div>
-        <h4>Lusama Family</h4>
-        <p>Connecting family and friends through technology.</p>
-      </div>
-      <div>
-        <h4>Shortcut Links</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a href="comment.html">Comments</a>
-      </div>
-      <div>
-        <h4>Contact Info</h4>
-        <p>Email: info@lusama-technology.co.tz</p>
-        <p>Mwanza, Tanzania</p>
-      </div>
-    </div>
-    <div class="copyright">
-      <p>&copy; 2026 Lusama Family. All Rights Reserved.</p>
-    </div>
-  </footer>
 
   <script>
     let replyTo = null;
 
-    // Load comments from your function
+    // Load comments when page opens
+    window.onload = loadComments;
+
     async function loadComments() {
       const res = await fetch('/.netlify/functions/get-comments');
       const comments = await res.json();
       displayComments(comments);
     }
 
-    // Display comments with replies
     function displayComments(comments) {
       const list = document.getElementById('comments-list');
       const mainComments = comments.filter(c => !c.parentId);
       
+      if(mainComments.length === 0) {
+        list.innerHTML = "<p>No comments yet. Be the first!</p>";
+        return;
+      }
+
       list.innerHTML = mainComments.map(comment => `
         <div class="comment">
-          <div class="meta">${comment.name} - ${new Date(comment.createdAt).toLocaleDateString()}</div>
+          <div class="meta"><b>${comment.name}</b> - ${new Date(comment.createdAt).toLocaleString()}</div>
           <div>${comment.message}</div>
-          <div class="reply-btn" onclick="setReply('${comment.id}')">Reply</div>
+          <div class="reply-btn" onclick="setReply('${comment.id}', '${comment.name}')">Reply</div>
           <div class="replies">
             ${comments.filter(r => r.parentId === comment.id).map(reply => `
               <div class="comment">
-                <div class="meta">${reply.name} - ${new Date(reply.createdAt).toLocaleDateString()}</div>
+                <div class="meta"><b>${reply.name}</b> - ${new Date(reply.createdAt).toLocaleString()}</div>
                 <div>${reply.message}</div>
               </div>
             `).join('')}
@@ -142,36 +78,33 @@
       `).join('');
     }
 
-    // Set reply mode
-    function setReply(parentId) {
-      replyTo = parentId;
-      document.getElementById('parentId').value = parentId;
-      document.getElementById('message').placeholder = "Write your reply...";
-      document.getElementById('message').focus();
+    function setReply(id, name) {
+      replyTo = id;
+      document.getElementById('parentId').value = id;
+      document.getElementById('replyingTo').style.display = 'block';
+      document.getElementById('replyingTo').innerText = `Replying to ${name}`;
+      window.scrollTo(0, 0);
     }
 
-    // Post new comment
-    document.getElementById('comment-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
+    async function addComment(event) {
+      event.preventDefault();
       const name = document.getElementById('name').value;
       const message = document.getElementById('message').value;
       const parentId = document.getElementById('parentId').value;
-      
+
       await fetch('/.netlify/functions/add-comments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, message, parentId })
       });
-      
-      document.getElementById('comment-form').reset();
-      document.getElementById('parentId').value = "";
-      document.getElementById('message').placeholder = "Write your comment...";
+
+      document.getElementById('name').value = '';
+      document.getElementById('message').value = '';
+      document.getElementById('parentId').value = '';
+      document.getElementById('replyingTo').style.display = 'none';
       replyTo = null;
-      loadComments();
-    });
-
-    loadComments(); // Load on page open
+      loadComments(); // reload comments
+    }
   </script>
-
 </body>
 </html>
