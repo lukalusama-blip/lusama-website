@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lusama Family Information</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+/* HERO HEADER */
+.hero{
+background:linear-gradient(135deg,#0f172a,#2563eb);
+color:white;
+padding:20px;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:relative;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.menu-btn{
+background:none;
+border:none;
+color:white;
+font-size:32px;
+cursor:pointer;
+}
+
+.menu{
+display:none;
+position:absolute;
+top:50px;
+right:0;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+min-width:180px;
+}
+
+.menu a{
+display:block;
+padding:12px;
+text-decoration:none;
+color:#333;
+}
+
+.menu a:hover{
+background:#f1f1f1;
+}
+
+.hero-text{
+text-align:center;
+padding:50px 10px;
+}
+
+.hero-text h2{
+font-size:40px;
+}
+
+.hero-text p{
+margin-top:10px;
+}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:350px;
+object-fit:contain;
+background:#f5f5f5;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.card p{
+color:#666;
+margin-bottom:15px;
+}
+
+.btn{
+display:inline-block;
+padding:10px 20px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:25px;
+}
+
+/* WELCOME CARD */
+.welcome{
+background:linear-gradient(135deg,#2563eb,#0f172a);
+color:white;
+}
+
+.welcome p{
+color:white;
+}
+
+/* SHORTCUTS */
+.shortcuts{
+text-align:center;
+margin:20px;
+}
+
+.shortcuts a{
+display:inline-block;
+margin:10px;
+padding:12px 20px;
+background:#0f172a;
+color:white;
+text-decoration:none;
+border-radius:25px;
+}
+
+/* FOOTER */
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+<div class="navbar">
+<div class="logo">Lusama Family Infomartion</div>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="menu" id="menu">
+<a href="index.html">Home</a>
+<a href="about.html">about</a>
+<a href="info.html">family info</a>
+<a href="contact.html">contact us</a>
+<a href="special.html">special thanks</a>
+<a href="photo.html">family galarely</a>
+<a href="video.html">family video</a>
+</div>
+</div>
+
+<div class="hero-text">
+<h2>Welcome To Lusama Family</h2>
+<p>Love • Unity • Respect • Success</p>
+</div>
+
+</header>
+
+<section class="cards">
+
+<!-- CARD 1 -->
+<div class="card welcome">
+<div class="card-content">
+<h3>Welcome To Lusama Family Info</h3>
+<p>
+Welcome to our family website.
+Explore family members, history,
+values and achievements.
+</p>
+<a href="#" class="btn">Read More</a>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+<img src="ima/dawe.jpg" alt="">
+<div class="card-content">
+<h3>Mother</h3>
+<p>Family mentor and caretaker.
+    she is called PASCHAZIA ANTONY
+    Mother and head of this this family
+    for more information click(view profile)
+</p>
+<a href="mama.html" class="btn">View Profile</a>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+<img src="ima/bro.jpg" alt="">
+<div class="card-content">
+<h3>First Born</h3>
+<p>First child of the family.
+    He is called
+    JOACHIM LUSAMA
+    first child of this family
+    he is organizer to his young brothers and sisters
+    for more information click(view profile)
+</p>
+<a href="aman.html" class="btn">View Profile</a>
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+<img src="ima/babene.jpg" alt="">
+<div class="card-content">
+<h3>Second Born</h3>
+<p>Second child of the family.
+    He is called JEREMIAH LUSAMA
+    he is a leader to his young brothers and sisters
+    for more information click(view profile)
+</p>
+<a href="bahati.html" class="btn">View Profile</a>
+</div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+<img src="ima/dada.jpg" alt="">
+<div class="card-content">
+<h3>Third Born</h3>
+<p>Third child of the family.
+    She is called 
+    HAPPYNESS LUSAMA
+    the only dfoughter in this family 
+    she is known for her kindness
+    loveness and helpfully
+    for more information click(view profile)
+</p>
+<a href="happ.html" class="btn">View Profile</a>
+</div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+<img src="ima/musa.jpg" alt="">
+<div class="card-content">
+<h3>Fourth Born</h3>
+<p>Fourth child of the family.
+    He is called 
+    ANTONY LUSAMA
+    He is known for 
+    hardworking,respect and kindness
+    for more infgormation click(view profile)
+</p>
+<a href="mussa.html" class="btn">View Profile</a>
+</div>
+</div>
+
+<!-- CARD 7 -->
+<div class="card">
+<img src="ima/asifiwe1.jpg" alt="">
+<div class="card-content">
+<h3>Fifth Born</h3>
+<p>Fifth child of the family.
+    He is called JOSEPHAT LUSAMA
+    This man known for more secret
+    he is also a organist
+    for more information click (view profile)
+</p>
+<a href="asifiwe.html" class="btn">View Profile</a>
+</div>
+</div>
+
+<!-- CARD 8 -->
+<div class="card">
+<img src="ima/ndai2.jpg" alt="">
+<div class="card-content">
+<h3>Sixth Born</h3>
+<p>Sixth child of the family.
+    He is called LUKA LUSAMA
+    he is a lastborn in this family
+    for more information click(view profile)
+</p>
+<a href="ndai.html" class="btn">View Profile</a>
+</div>
+</div>
+
+</section>
+
+<div class="shortcuts">
+<a href="about.html">⬅ Go Back</a>
+<a href="contact.html">Contact Us</a>
+</div>
+
+<footer>
+<h3>Lusama Family Info</h3>
+<p>Together We Grow Stronger</p>
+<p>Created By Luka Lusama © 2026</p>
+</footer>
+
+<script>
+function toggleMenu(){
+const menu = document.getElementById("menu");
+
+if(menu.style.display==="block"){
+menu.style.display="none";
+}else{
+menu.style.display="block";
+}
+}
+</script>
+
+</body>
+</html>

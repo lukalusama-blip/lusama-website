@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lusama Family Gallery</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* HERO HEADER */
+.hero{
+background:linear-gradient(135deg,#4a90e2,#6a11cb);
+color:white;
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h1{
+font-size:35px;
+}
+
+/* MENU */
+.menu{
+position:fixed;
+top:15px;
+right:20px;
+}
+
+.menu-btn{
+font-size:30px;
+cursor:pointer;
+color:white;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.dropdown a{
+display:block;
+padding:12px 20px;
+text-decoration:none;
+color:black;
+}
+
+.dropdown a:hover{
+background:#eee;
+}
+
+.menu:hover .dropdown{
+display:block;
+}
+
+/* GALLERY */
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+cursor:pointer;
+transition:.4s;
+}
+
+.card img:hover{
+transform:scale(1.05);
+}
+
+.card p{
+padding:15px;
+text-align:center;
+font-weight:bold;
+}
+
+/* SHORTCUT LINKS */
+.shortcuts{
+text-align:center;
+padding:30px;
+}
+
+.shortcuts a{
+display:inline-block;
+margin:10px;
+padding:12px 20px;
+background:#4a90e2;
+color:white;
+text-decoration:none;
+border-radius:30px;
+}
+
+/* IMAGE ZOOM */
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.popup img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+}
+
+/* FOOTER */
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO HEADER -->
+<div class="hero">
+<h1>Lusama Family Gallery</h1>
+<p>Beautiful Family Memories</p>
+
+<div class="menu">
+<div class="menu-btn">⋮</div>
+<div class="dropdown">
+<a href="index.html">Home</a>
+<a href="info.html">Family Info</a>
+<a href="contact.html">Contact</a>
+<a href="about.html">about</a>
+<a href="special.html">special thanks</a>
+<a href="photo.html">garelery</a>
+<a href="video.html">family video</a>
+</div>
+</div>
+</div>
+
+<!-- GALLERY -->
+<div class="container">
+<div class="gallery">
+
+<div class="card">
+<img src="ima/picha2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/familia.jpg" onclick="showImage(this.src)">
+<p></p>
+</div>
+
+<div class="card">
+<img src="ima/asifiwe1.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/ndai2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/bro.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/dada.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/musa.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+
+<div class="card">
+<img src="ima/asifiwe4.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/babene.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/bado.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/bahando.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/bahati.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/bene.jpg" onclick="showImage(this.src)">
+<p>Family Picture 7</p>
+</div>
+
+
+<div class="card">
+<img src="ima/bro.jpg" onclick="showImage(this.src)">
+<p>Family Picture 7</p>
+</div>
+
+
+<div class="card">
+<img src="ima/bz.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/clala2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+
+<div class="card">
+<img src="ima/dada.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+
+<div class="card">
+<img src="ima/dah.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/dawe.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/driver.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/driver2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/enock.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+
+<div class="card">
+<img src="ima/enzi.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/f.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+
+<div class="card">
+<img src="ima/familia.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/familicare.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/fundi.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/giana2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/n1.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/n2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+
+<div class="card">
+<img src="ima/hebo.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/heh.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+
+<div class="card">
+<img src="ima/hl.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/n4.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/jama.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/jamaa.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/jkl.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/joho.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/joho2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/jose.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/kabi.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/kaka.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/kon.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/mazi.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mabo.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/majo.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mata.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mazi.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mh.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mlezi.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mom.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/momo.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/muka.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mun.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mupo.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/musa.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mwe.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/my.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/my2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/my3.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mybrother.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/mzee.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/n.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/ndai.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/ndoa.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+
+<div class="card">
+<img src="ima/ndugu.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/picha2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/send.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/HAPP2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/shem2.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/so.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/tuli.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/tupo.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/tupo.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/usi.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/vicha.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/wale.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/waoo.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/wonders.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+
+<div class="card">
+<img src="ima/z.jpg" onclick="showImage(this.src)">
+<p>Family Picture </p>
+</div>
+</div>
+</div>
+
+<!-- SHORTCUT LINKS -->
+<div class="shortcuts">
+<a href="index.html">🏠 Home</a>
+<a href="special.html">❤️ Special Thanks</a>
+<a href="javascript:history.back()">⬅ Go Back</a>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup" onclick="closeImage()">
+<img id="popup-img">
+</div>
+
+<!-- FOOTER -->
+<footer>
+<h3>Lusama Family Gallery</h3>
+<p>Created By Luka Barnaba © 2026</p>
+</footer>
+
+<script>
+function showImage(src){
+document.getElementById("popup").style.display="flex";
+document.getElementById("popup-img").src=src;
+}
+
+function closeImage(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>

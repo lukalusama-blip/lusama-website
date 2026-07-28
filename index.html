@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LUSAMA TECHNOLOGY WEBSITE</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+    scroll-behavior:smooth;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+    background:url('ima/ndai2.jpg');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:15px 50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    z-index:1000;
+}
+
+/* LOGO */
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:cyan;
+
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+    from{
+        text-shadow:0 0 5px cyan;
+    }
+
+    to{
+        text-shadow:0 0 20px cyan;
+    }
+
+}
+
+/* NAVIGATION */
+
+nav{
+    display:flex;
+    gap:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+
+    padding:10px 18px;
+
+    border-radius:25px;
+
+    background:#111;
+
+    transition:0.4s;
+}
+
+nav a:hover{
+    background:cyan;
+    color:black;
+
+    transform:translateY(-5px);
+}
+
+/* MENU ICON */
+
+.menu{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SLIDES */
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background-size:cover;
+    background-position:center;
+
+    opacity:0;
+
+    transition:1s ease-in-out;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+/* DARK OVERLAY */
+
+.slide::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+/* HERO CONTENT */
+
+.content{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    text-align:center;
+
+    z-index:2;
+}
+
+/* MAIN TITLE */
+
+.content h1{
+    font-size:60px;
+    color:cyan;
+
+    animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* PARAGRAPH */
+
+.content p{
+    margin-top:15px;
+    font-size:20px;
+    color:#ddd;
+}
+
+/* BUTTON */
+
+.btn{
+    margin-top:25px;
+
+    display:inline-block;
+
+    padding:12px 25px;
+
+    background:cyan;
+    color:black;
+
+    text-decoration:none;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:white;
+    transform:scale(1.1);
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about{
+    padding:100px 20px;
+    text-align:center;
+    background:rgba(0,0,0,0.7);
+}
+
+.about h2{
+    font-size:40px;
+    color:cyan;
+    margin-bottom:20px;
+}
+
+.about p{
+    max-width:800px;
+    margin:auto;
+    color:#bbb;
+    line-height:1.8;
+}
+
+/* =========================
+   FAMILY CARDS
+========================= */
+
+.family{
+    padding:100px 20px;
+    text-align:center;
+    background:rgba(0,0,0,0.7);
+}
+
+.family h2{
+    color:cyan;
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:list;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.card{
+    width:100%;
+    background:#111;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+
+    box-shadow:0 0 15px rgba(0,255,255,0.1);
+}
+
+.card:hover{
+    transform:translateY(-15px);
+
+    box-shadow:0 0 25px cyan;
+}
+
+.card img{
+    width:100%;
+    border-radius:15px;
+}
+
+.card h3{
+    margin-top:15px;
+    color:cyan;
+}
+
+.card p{
+    margin-top:10px;
+    color:#bbb;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#000;
+    text-align:center;
+    padding:30px;
+
+    border-top:1px solid #222;
+}
+
+footer h3{
+    color:cyan;
+    margin-bottom:10px;
+}
+
+footer a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+footer a:hover{
+    color:cyan;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    nav{
+        position:absolute;
+        top:70px;
+        right:0;
+
+        width:220px;
+
+        background:#000;
+
+        flex-direction:column;
+
+        padding:20px;
+
+        display:none;
+    }
+
+    nav.show{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .content h1{
+        font-size:35px;
+    }
+
+    .content p{
+        font-size:16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="logo">
+        LUSAMA FAMILY
+    </div>
+
+    <nav id="nav">
+
+        <a href="index.html">Home</a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="origin.html">Origin Of a Family</a>
+
+        <a href="info.html">
+            Info
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+        
+        <a href="special.html">Special Thanks</a>
+
+        <a href="photo.html">vist family Gallery</a>
+        <a href="Video.html">Vist Family Video Gallery</a>
+        
+        <a href="history.html">Vist Hot Moment of a Family</a>
+        <a href="relative.html">Relative page</a>
+    </nav>
+
+    <div class="menu" onclick="toggleMenu()">
+        ☰
+    </div>
+
+</header>
+
+<!-- =========================
+     HERO SECTION WITH 3 SLIDES
+========================= -->
+
+<section class="hero">
+
+    <div class="slide active"
+    style="background-image:url('ima/picha2.jpg');">
+
+        <div class="content">
+
+            <h1>
+                Welcome To
+                Lusama Family Website
+            </h1>
+
+            <p>
+                Love • Unity • Happiness
+            </p>
+
+            <a href="about.html" class="btn">
+                Explore More
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="slide"
+    style="background-image:url('ima/dawe.jpg');">
+
+        <div class="content">
+
+            <h1>
+                Strong Family Bond
+            </h1>
+
+            <p>
+                Together We Grow
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="slide"
+    style="background-image:url('ima/familia.jpg');">
+
+        <div class="content">
+
+            <h1>
+                Beautiful Memories
+            </h1>
+
+            <p>
+                Family Forever
+            </p>
+
+        </div>
+
+    </div>
+ 
+
+</section>
+
+   <div class="card">
+        <h3 id="contact">USE ABOVE NAVIGATION BAR 
+            <br>
+            TO VISIT MOST OF PAGEs</h3>
+    </div>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer id="contact">
+
+    <h3>
+        LUSAMA FAMILY
+    </h3>
+
+    <p>
+        Family Website 2026
+        desgined by luka lusama
+    </p>
+
+</footer>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* MENU */
+
+function toggleMenu(){
+
+    document
+    .getElementById("nav")
+    .classList
+    .toggle("show");
+
+}
+
+/* SLIDER */
+
+let slides =
+document.querySelectorAll(".slide");
+
+let index = 0;
+
+function showSlide(){
+
+    slides.forEach(slide => {
+
+        slide.classList.remove("active");
+
+    });
+
+    slides[index]
+    .classList.add("active");
+
+    index++;
+
+    if(index >= slides.length){
+
+        index = 0;
+
+    }
+
+}
+
+setInterval(showSlide,2000);
+
+</script>
+
+</body>
+</html>

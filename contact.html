@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lusama Family Contact</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f7fc;
+}
+
+/* HERO */
+.hero{
+background:linear-gradient(135deg,#0066ff,#00c6ff);
+color:white;
+padding:70px 20px;
+text-align:center;
+position:relative;
+}
+
+.hero h1{
+font-size:2.5rem;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:1rem;
+}
+
+/* MENU */
+.menu-btn{
+position:absolute;
+top:20px;
+right:20px;
+font-size:30px;
+cursor:pointer;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:20px;
+top:60px;
+background:white;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+overflow:hidden;
+}
+
+.dropdown a{
+display:block;
+padding:12px 20px;
+text-decoration:none;
+color:#333;
+}
+
+.dropdown a:hover{
+background:#f1f1f1;
+}
+
+/* CARDS */
+.container{
+max-width:1200px;
+margin:auto;
+padding:30px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.contact-card img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transition:0.4s;
+}
+
+.contact-card img:hover{
+    transform:scale(1.1);
+}
+
+.card-content{
+padding:20px;
+text-align:center;
+}
+
+.card-content h3{
+margin-bottom:10px;
+}
+
+/* SOCIAL ICONS */
+.socials{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:15px;
+}
+
+.social-icon{
+width:50px;
+height:50px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:22px;
+text-decoration:none;
+transition:.3s;
+box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.social-icon:hover{
+transform:scale(1.1);
+}
+
+.whatsapp{
+background:#25D366;
+}
+
+.facebook{
+background:#1877F2;
+}
+
+.instagram{
+background:linear-gradient(
+45deg,
+#f58529,
+#dd2a7b,
+#8134af,
+#515bd4);
+}
+
+/* COMMENT SECTION */
+.comment-section{
+max-width:800px;
+margin:40px auto;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+.comment-section h2{
+margin-bottom:15px;
+}
+
+textarea{
+width:100%;
+height:100px;
+padding:10px;
+border:1px solid #ddd;
+border-radius:10px;
+resize:none;
+}
+
+button{
+margin-top:10px;
+padding:12px 20px;
+border:none;
+background:#0066ff;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0052cc;
+}
+
+.comment{
+background:#f2f4f8;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+}
+
+/* LINKS */
+.quick-links{
+text-align:center;
+margin:40px 0;
+}
+
+.quick-links a{
+text-decoration:none;
+background:#0066ff;
+color:white;
+padding:12px 20px;
+margin:5px;
+border-radius:10px;
+display:inline-block;
+}
+
+/* FOOTER */
+footer{
+background:#111;
+color:white;
+padding:25px;
+text-align:center;
+margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="menu-btn" onclick="toggleMenu()">⋮</div>
+
+<div class="dropdown" id="menu">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="special.html">special thanks</a>
+</div>
+
+<h1>Lusama Family Contact</h1>
+<p>Connect with family members easily</p>
+</section>
+
+<!-- CARDS -->
+<div class="container">
+
+<!-- CARD 1 -->
+<div class="card">
+<div class="contact-card">
+<img src="ima/dawe.jpg" alt="family picture">
+<div class="card-content">
+<h3>Mother</h3>
+<p>Family Leader</p>
+
+<div class="socials">
+<a href="#" class="social-icon whatsapp">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<a href="#" class="social-icon facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+
+<a href="#" class="social-icon instagram">
+<i class="fab fa-instagram"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+ <div class="contact-card">
+<img src="ima/kaka.jpg">
+<div class="card-content">
+<h3>First Born</h3>
+<p>Family Member</p>
+<div class="socials">
+
+<!-- WhatsApp -->
+<a href="https://wa.me/255714932056"
+class="social-icon whatsapp"
+target="_blank"
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Facebook -->
+<a href="https://facebook.com/LukaLusama"
+class="social-icon facebook"
+target="_blank">
+<i class="fab fa-facebook-f"></i>
+</a>
+<!-- Instagram -->
+<a href="https://instagram.com/lukalusama"
+class="social-icon instagram"
+target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+<img src="ima/bahando.jpg">
+<div class="card-content">
+<h3>Second Born</h3>
+<p>Family Member</p>
+<div class="socials">
+
+<!-- WhatsApp -->
+<a href="https://wa.me/255714932056"
+e/255714932056"
+class="social-icon whatsapp"
+target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Facebook -->
+<a href="https://facebook.com/LukaLusama"
+class="social-icon facebook"
+target="_blank">
+<i class="fab fa-facebook-f"></i>
+</a>
+<!-- Instagram -->
+<a href="https://instagram.com/lukalusama"
+class="social-icon instagram"
+target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+</div>
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+<div class="contact-card">
+<img src="ima/dada.jpg">
+<div class="card-content">
+<h3>Third Born</h3>
+<p>Family Member</p>
+<div class="socials">
+
+<!-- WhatsApp -->
+<a href="https://wa.me/255714932056"
+e/255714932056"
+class="social-icon whatsapp"
+target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Facebook -->
+<a href="https://facebook.com/LukaLusama"
+class="social-icon facebook"
+target="_blank">
+<i class="fab fa-facebook-f"></i>
+</a>
+<!-- Instagram -->
+<a href="https://instagram.com/lukalusama"
+class="social-icon instagram"
+target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+<img src="ima/musa.jpg">
+<div class="card-content">
+<h3>Fourth Born</h3>
+<p>Family Member</p>
+<div class="socials">
+
+<!-- WhatsApp -->
+<a href="https://wa.me/255714932056"
+e/255714932056"
+class="social-icon whatsapp"
+target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Facebook -->
+<a href="https://facebook.com/LukaLusama"
+class="social-icon facebook"
+target="_blank">
+<i class="fab fa-facebook-f"></i>
+</a>
+<!-- Instagram -->
+<a href="https://instagram.com/lukalusama"
+class="social-icon instagram"
+target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+</div>
+</div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+<img src="ima/asifiwe1.jpg">
+<div class="card-content">
+<h3>Fifith Born</h3>
+<p>Family Member</p>
+<div class="socials">
+
+<!-- WhatsApp -->
+<a href="https://wa.me/255714932056"
+e/255714932056"
+class="social-icon whatsapp"
+target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Facebook -->
+<a href="https://facebook.com/LukaLusama"
+class="social-icon facebook"
+target="_blank">
+<i class="fab fa-facebook-f"></i>
+</a>
+<!-- Instagram -->
+<a href="https://instagram.com/lukalusama"
+class="social-icon instagram"
+target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+</div>
+</div>
+</div>
+
+
+
+<!-- CARD 7 -->
+<div class="card">
+ <div class="contact-card" >
+<img src="ima/ndai2.jpg">
+<div class="card-content">
+<h3>sixth Born</h3>
+<p>Family Member</p>
+
+<div class="socials">
+
+<!-- WhatsApp -->
+<a href="https://wa.me/255714932056"
+class="social-icon whatsapp"
+target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Facebook -->
+<a href="https://facebook.com/Luka.Lusama"
+class="social-icon facebook"
+target="_blank">
+<i class="fab fa-facebook-f"></i>
+</a>
+
+<!-- Instagram -->
+<a href="https://instagram.com/lukalusama"
+class="social-icon instagram"
+target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- COMMENTS -->
+<div class="comment-section">
+<h2>Family Comments</h2>
+
+<textarea id="commentInput"
+placeholder="Write your comment..."></textarea>
+
+<br>
+
+<button onclick="addComment()">
+Post Comment
+</button>
+
+<div id="comments"></div>
+</div>
+
+<!-- LINKS -->
+<div class="quick-links">
+<a href="about.html">Family Info</a>
+<a href="special-contact.html">Special Contact</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<h3>Lusama Family</h3>
+<p>Created by Luka Barnaba © 2026</p>
+</footer>
+
+<script>
+function toggleMenu(){
+const menu=document.getElementById("menu");
+
+if(menu.style.display==="block"){
+menu.style.display="none";
+}else{
+menu.style.display="block";
+}
+}
+
+function addComment(){
+
+let input=
+document.getElementById("commentInput");
+
+let comments=
+document.getElementById("comments");
+
+if(input.value.trim()!==""){
+
+let div=document.createElement("div");
+
+div.className="comment";
+
+div.innerHTML=
+"<strong>Visitor:</strong> "
++ input.value;
+
+comments.prepend(div);
+
+input.value="";
+}
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPYNESS | LUSAMA FAMILY</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f5f5;
+color:white;
+}
+
+/* HEADER */
+
+header{
+background:linear-gradient(135deg,#8b0000,#c40000);
+padding:25px 15px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+header h1{
+font-size:32px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+/* MENU */
+
+nav{
+background:white;
+padding:20px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+nav a{
+text-decoration:none;
+background:#a50000;
+color:white;
+padding:14px 28px;
+border-radius:40px;
+font-size:18px;
+font-weight:bold;
+transition:0.4s;
+}
+
+nav a:hover{
+background:black;
+transform:translateY(-5px);
+}
+
+/* MAIN CARD */
+
+.container{
+width:92%;
+max-width:1200px;
+margin:40px auto;
+background:linear-gradient(135deg,#8b0000,#b30000);
+border-radius:35px;
+padding:40px 25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.container h2{
+font-size:55px;
+margin-bottom:25px;
+text-align:center;
+}
+
+.container p{
+font-size:22px;
+line-height:1.9;
+margin-bottom:30px;
+text-align:justify;
+}
+
+/* IMAGE STYLE */
+
+.image-box{
+overflow:hidden;
+border-radius:30px;
+margin:30px 0;
+box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+.image-box img{
+width:100%;
+display:block;
+transition:0.6s;
+}
+
+.image-box img:hover{
+transform:scale(1.08);
+}
+
+/* BUTTONS */
+
+.button-area{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin-top:40px;
+}
+
+.button-area a{
+text-decoration:none;
+background:white;
+color:#8b0000;
+padding:16px 35px;
+font-size:20px;
+font-weight:bold;
+border-radius:50px;
+transition:0.4s;
+}
+
+.button-area a:hover{
+background:black;
+color:white;
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+background:black;
+padding:30px 15px;
+text-align:center;
+margin-top:50px;
+}
+
+footer h3{
+font-size:28px;
+margin-bottom:15px;
+}
+
+.socials{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:15px;
+}
+
+.socials a{
+width:55px;
+height:55px;
+background:white;
+color:#8b0000;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+font-size:24px;
+transition:0.4s;
+text-decoration:none;
+}
+
+.socials a:hover{
+background:#8b0000;
+color:white;
+transform:rotate(360deg);
+}
+
+/* TOP BUTTON */
+
+.top-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:black;
+color:white;
+padding:18px 20px;
+border-radius:50px;
+font-size:20px;
+font-weight:bold;
+text-decoration:none;
+box-shadow:0 5px 15px rgba(0,0,0,0.5);
+transition:0.4s;
+}
+
+.top-btn:hover{
+background:#a50000;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+header h1{
+font-size:24px;
+}
+
+.container h2{
+font-size:40px;
+}
+
+.container p{
+font-size:18px;
+}
+
+nav a{
+font-size:16px;
+padding:12px 20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header id="home">
+<h1>HAPPYNESS AS THIRD DOUGHTER IN LUSAMA FAMILY</h1>
+</header>
+
+<!-- MENU -->
+
+<nav>
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="info.html">INFO</a>
+<a href="special.html">SPECIAL</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+<h2 id="about">HAPPYNESS</h2>
+
+<p>
+Happyness is the third doughter in Lusama Family. 
+She is known for his kindness, leadership, wisdom and respect inside the family. 
+She always supports family members and works hard for the success of the whole family generation.
+</p>
+
+<div class="image-box">
+<img src="ima/dada.jpg" alt="j Photo">
+</div>
+
+</div>
+<div class="container">
+
+<p id="info">
+  <h2>PERSONAL DETAILS</h2>
+  <div class="image-box">
+    <img src="ima/HAPP6.jpg">
+  </div>
+  <br>
+  <li><b>OFFICIAL NAME:</b>HAPPYNESS LUSAMA</li>
+  <br>
+  <li><b>NICKNAMES:</b><li>JOSEPHINA</li>
+  <li>KIBIBI</li>
+  <br>
+  <li><b>MARITAL STATUS:</b>SINGLE</li>
+  <br>
+  <h3>AGE</h3>
+  <br>
+  <li><b>BIRTH DATE:</b>coming soon</li>
+  <br>
+  <h3>ADDRESS</h3>
+  <li><b>BIRTH ADDRESS:</b>NGARA KAGERA TANZANIA</li>
+  <br>
+  <LI><b>FIRST JOB ADDRESS:</b>MTWARA TANZANIA</LI>
+  <br>
+  <li><b>TO DATE JOB ADDRESS:</b>MWANZA TANZANIA</li>
+  </li>
+  </p>
+  </div>
+
+<div class="container">
+
+<p id="info">
+  <h2>EDUCATION BACKGROUND</h2>
+  <br>
+  <h4>PRIMARY LEVER</h4>
+  <br>
+  life in education for HAPPYNESS or JOSEPHINA<br>
+  started at MHWEZA PRIMARY SCHOOL<br>
+  <br>
+  <h4>SECONDARY LEVER</h4>
+  <br>
+  After perfoming well <br>
+  she secured an adimission to <br>
+  MUCHUNGAJI MWEMA SECONDARY SCHOOL<br>
+<br>
+
+<div class="image-box">
+  <img src="ima/HAPP2.jpg">
+</div>
+
+<div class="image-box">
+  <img src="ima/HAPP3.jpg">
+</div>
+  <h4>ADVANCED LEVER</h4>
+  she was contiuned to advanced lever<br>
+  at KOROGWE HIGH SCHOOL<br>
+  <br>
+
+  <h4>UNIVERSITY LEVER</h4>
+  <br>
+  After that she secured an acess to join<br>
+  UNIVERSTY OF MBEYA<br>
+<br>
+She honorabled to bancellor of SCIENCE IN EDUCATION<br>
+</p>
+
+<div class="image-box">
+<img src="ima/sis2.jpg" alt=" Photo">
+</div>
+<div  class="image-box">
+<img src="ima/sis1.jpg" alt=" Photo">
+</div>
+<div class="image-box">
+<img src="ima/sis.jpg" alt=" Photo">
+</div>
+
+</div>
+<div class="container">
+  <p id="info">
+        <h2>JOB STATUS</h2>
+  <br>
+  Such Education gives her <br>
+  a license to teach any secondary school<br>
+  By that <br>
+  HAPPYNESS is a TEACHER
+
+  
+
+  <div class="image-box">
+      <img src="ima/HAPP4.jpg" alt=" picture">
+      </div>
+        <div class="image-box">
+      <img src="ima/HAPP6.jpg" alt=" picture">
+      </div>
+  </div>
+  </div>
+   
+   <div class="container">
+   
+    <!-- BUTTONS -->
+   
+  
+  
+<p id="special">
+Lusama Family believes in unity, respect, prayer and helping each other. 
+This website was specially designed to preserve family history and memories for future generations.
+</p>
+
+<div class="button-area">
+
+<a href="home.html">GO BACK HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="info.html">INFO</a>
+<a href="special.html">SPECIAL</a>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<h3>LUSAMA FAMILY</h3>
+
+<p>
+© 2026 LUSAMA FAMILY WEBSITE <br>
+Designed By Luka Lusama
+</p>
+
+<div class="socials">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+</div>
+
+</footer>
+
+<!-- TOP BUTTON -->
+
+<a href="#Aman" class="top-btn">
+↑ TOP
+</a>
+
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lusama Family Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* ===== 1. RESET & RANGI ===== */
+    :root {
+        --primary: #2E7D32; /* Green ya familia */
+        --secondary: #FFD700; /* Gold */
+        --bg: #f5f5f5;
+        --text: #333;
+        --white: #fff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        scroll-behavior: smooth;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        padding: 60px 0;
+    }
+
+    /* ===== 2. NAVIGATION MENU ===== */
+    header {
+        background: var(--white);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .menu {
+        display: flex;
+        gap: 35px;
+        list-style: none;
+    }
+
+    .menu a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .menu a:hover {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+    }
+
+    .hamburger {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--primary);
+    }
+
+    /* ===== 3. HERO HEADER - RELATIVE PAGE ===== */
+    .hero {
+        background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.9)), url('https://images.unsplash.com/photo-1609220136736-443140cffec6?q=80&w=1200') center/cover;
+        color: var(--white);
+        text-align: center;
+        padding: 150px 20px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .hero p {
+        font-size: 20px;
+        max-width: 700px;
+        margin: auto;
+        opacity: 0.9;
+    }
+
+    /* ===== 4. SECTION TITLE ===== */
+    .section-title {
+        text-align: center;
+        font-size: 38px;
+        color: var(--primary);
+        margin-bottom: 50px;
+        font-weight: 700;
+    }
+
+    /* ===== 5. CARDS + CONTAINER ===== */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: 0.4s ease;
+        border-top: 5px solid var(--primary);
+    }
+    .card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+        color: var(--primary);
+        margin-bottom: 12px;
+        font-size: 22px;
+    }
+    .card p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* ===== 6. IMAGE BOX - PICHA ZIWE FULL ===== */
+    .image-box {
+        width: 100%;
+        margin: 50px 0;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    }
+
+    .image-box img {
+        width: 100%;
+        height: 700px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+    }
+    .image-box-full:hover img {
+        transform: scale(1.05);
+    }
+
+    /* ===== 7. PARAGRAPH BOX ===== */
+    .paragraph-box {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        line-height: 1.8;
+        font-size: 17px;
+        text-align: center;
+        border-left: 6px solid var(--primary);
+    }
+
+    /* ===== 8. HERO FOOTER ===== */
+    footer {
+        background: var(--primary);
+        color: var(--white);
+        text-align: center;
+        padding: 70px 20px;
+        margin-top: 60px;
+    }
+
+    footer h2 {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    footer p {
+        opacity: 0.85;
+        font-size: 15px;
+    }
+
+    /* ===== 9. RESPONSIVE ===== */
+    @media(max-width: 900px){
+        .menu {
+            display: none;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            flex-direction: column;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .menu.show { display: flex; }
+        .hamburger { display: block; }
+        .hero h1 { font-size: 40px; }
+        .image-box-full img { height: 300px; }
+    }
+</style>
+</head>
+<body>
+
+    <!-- 1. NAVIGATION MENU -->
+    <header>
+        <div class="container" style="padding: 0;">
+            <nav>
+                <div class="logo">Lusama Family</div>
+                <ul class="menu" id="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="info.html">Info</a></li>
+                </ul>
+                <div class="hamburger" onclick="toggleMenu()">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. HERO HEADER RELATIVE PAGE -->
+    <section class="hero" id="home">
+        <h1>Relatives Page</h1>
+        <p>Celebrating the Bonds That Connect the Lusama Family Across Generations</p>
+    </section>
+
+    <!-- 3. MAIN CONTENT -->
+    <main class="container">
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2 class="section-title">Our Extended Family</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Parents & Elders</h3>
+                    <div class="image-box">
+                        <img src="ima/dawe.jpg">
+                    </div>
+                    <div class="image-box">
+                        <img src="ima/karoli.jpg">
+                    </div>
+                    <p>The foundation of our family. Their wisdom and prayers guide us every day.</p>
+                </div>
+                <div class="card">
+                    <h3>Brothers & Sisters</h3>
+                    <div class="image-box">
+                        <img src="ima/bro.jpg">
+                    </div>
+                    <div class="image-box">
+                        <img src="ima/bahati.jpg">
+                    </div>
+                    <div class="image-box">
+                        <img src="ima/HAPP4.jpg">
+                    </div>
+                    <div class="image-box">
+                        <img src="ima/musa.jpg">
+                    </div>
+                    <div class="image-box">
+                        <img src="ima/asifiwe.jpg">
+                    </div>
+                    <div class="image-box">
+                        <img src="ima/ndai.jpg">
+                    </div>
+                    <p>United by blood and love. We support each other in every season of life.</p>
+                </div>
+                <div class="card">
+                    <h3>karoli's sister</h3>
+                    <div class="image-box">
+                        <img src="ima/matrida.jpg" alt="matrida's picture is coming soon">
+                    </div>
+                    <p>NAME:MATRIDA <br>
+                       STATUS:KAROLI'S Sisters
+                       ADDITIONAL:JOACHIM'S AUNT</p>
+
+                         <div class="image-box">
+                        <img src="ima/anamalia.jpg" alt="Anamalia's picture is coming soon">
+                    </div>
+                    <p>NAME:ANAMALIA <br>
+                       STATUS:KAROLI'S Sisters
+                       ADDITIONAL:JOACHIM'S AUNT</p>
+                    <p>Our extended circle. Together we build the legacy of the Lusama name.</p>
+                </div>
+                <div class="card">
+                    <h3>cousin and nephew</h3>
+                    <div class="image-box">
+                        <img src="ima/odace.jpg" alt="odace picture is coming soon">
+                    </div>
+                    <p>NAME:ODACE 
+                        <br>
+                    STATUS:MATRIDA'S SON
+                    <br>
+                    ADDITIONAL:JOACHIM'S COUSIN
+                    </p>
+                    <div class="image-box">
+                        <img src="ima/noe.jpg" alt="noelina picture is coming soon">
+
+                    </div>
+                    <p>NAME:NOELINA 
+                        <br>
+                        STATUS:MATRIDA'S DOUGHTER 
+                        <br>
+                        ADDITIONAL:JOACHIM'S NEPHEW 
+                    </p>
+                    <br>
+                    <div class="image-box">
+                        <img src="ima/elias.jpg" alt="elias picture is coming soon">
+                    </div>
+                    <p>NAME:ELIAS 
+                        <br>
+                        STATUS:MATRIDA'S SON
+                        <br>
+                        ADDITIONAL:JOACHIM'S COUSIN
+                    </p>
+                    <div class="image-box">
+                        <img src="ima/manyonga.jpd" alt="manyonga picture is coming soon">
+                    </div>
+                    <p>NAME:MANYONGA 
+                        <br>
+                        STATUS:ANAMARIA'S SON
+                        <br>
+                        ADDITIONAL:JOACHIM'S COUSIN
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- INFO SECTION + PARAGRAPH BOX -->
+        <section id="info">
+            <h2 class="section-title">Family Message</h2>
+            <div class="paragraph-box">
+                <p>
+                    The Lusama Family is built on love, unity, and faith. Every relative, near or far, 
+                    plays a special role in our story. We thank God for bringing us together and for the 
+                    strength we share as one family. May this page remind us to stay connected, support 
+                    one another, and honor the legacy passed down to us.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 4. HERO FOOTER -->
+    <footer>
+        <h2>Lusama Family Website</h2>
+        <p>United in Love | Rooted in Faith | Honoring Our Relatives | © 2026</p>
+    </footer>
+
+<script>
+    // JS YA KUFUNGUA MENU KWENYE SIMU
+    function toggleMenu() {
+        document.getElementById('menu').classList.toggle('show');
+    }
+
+    // JS YA KUFUNGA MENU BAADA YA KUBONYEZA
+    document.querySelectorAll('.menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('menu').classList.remove('show');
+        });
+    });
+</script>
+
+</body>
+</html>

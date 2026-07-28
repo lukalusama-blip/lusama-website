@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LUSAMA TECHNOLOGY WEBSITE</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+/* ===== BODY ===== */
+body{
+    background:darkblue;
+    color:WHITE;
+}
+
+/* ===== HEADER (2026 GLASS + ANIMATION) ===== */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    animation: headerDrop 1.2s ease;
+    z-index:1000;
+}
+
+/* HEADER DROP ANIMATION */
+@keyframes headerDrop{
+    from{
+        transform:translateY(-100%);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+/* LOGO (soft glow animation) */
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:2px;
+
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 5px cyan;
+    }
+    to{
+        text-shadow:0 0 15px cyan;
+    }
+}
+
+/* MENU */
+nav a{
+    color:BLACK;
+    text-decoration:none;
+    margin:15 25px;
+    padding:8px 14px;
+    border-radius:20px;
+    background:cyan;
+    transition:0.3s;
+}
+
+/* MENU HOVER */
+nav a:hover{
+    background:orange;
+    color:black;
+    transform:scale(1.1);
+}
+
+/* ===== HERO SLIDER ===== */
+.hero{
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SLIDES */
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition:1s ease;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+/* OVERLAY TEXT */
+.overlay{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    background:rgba(0,0,0,0.5);
+    padding:25px;
+    border-radius:12px;
+}
+
+.overlay h1{
+    font-size:42px;
+    color:cyan;
+}
+
+.overlay p{
+    margin-top:10px;
+}
+
+/* BUTTON */
+.overlay button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:cyan;
+    color:gold;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+.overlay button:hover{
+    background:white;
+}
+
+/* ===== INTRO SECTION ===== */
+.intro{
+    padding:60px 20px;
+    text-align:center;
+    background:#111;
+}
+
+.intro h2{
+    color:cyan;
+    margin-bottom:10px;
+}
+
+.intro p{
+    max-width:700px;
+    margin:auto;
+    color:#ccc;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#000;
+    text-align:center;
+    padding:20px;
+    border-top:1px solid #222;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav a{
+    margin:5px;
+    font-size:14px;
+}
+
+.overlay h1{
+    font-size:45px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+
+    <div class="logo">ABOUT LUSAMA FAMILY</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="info.html">Info</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="special.html">special thanks</a>
+    </nav>
+
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+
+    <div class="slide active" style="background-image:url('ima/picha2.jpg');">
+        <div class="overlay">
+            <h1>Welcome to About Lusama Family</h1>
+            <p>Love • Unity • Strength</p>
+            <button>Explore Family</button>
+        </div>
+    </div>
+
+    <div class="slide" style="background-image:url('ima/dawe.jpg');">
+        <div class="overlay">
+            <h1>Strong Bond</h1>
+            <p>We grow together as one family</p>
+        </div>
+    </div>
+
+    <div class="slide" style="background-image:url('ima/kaka.jpg');">
+        <div class="overlay">
+            <h1>Happy Moments</h1>
+            <p>Memories that last forever</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- ===== INTRO ===== -->
+<section class="intro" id=
+<section class="intro" id="info">
+</html>
+
+    <h2>About Our Family</h2>
+
+    <p>
+        Welcome to Lusama Family Website. This is a place where we share love, unity,
+        memories, and happiness. Our family believes in togetherness, respect, and growth.
+    </p>
+
+<section class="intro" id="info">
+
+<p>
+This website was created to share the history, memories,
+and life journey of the Paschazia Family.
+It provides information about the family origin,
+their achievements, education background,
+and the important moments that shaped their lives.
+</p>
+
+<section class="intro" id="info">
+
+<p>
+The purpose of this website is to preserve family history,
+strengthen unity among family members,
+and allow visitors to understand the values,
+love, and heritage of the Paschazia Family.
+</p>
+
+
+<section class="intro" id="info">
+<nav>
+  <a href="origin.html">vist here for orgin</a> 
+</nav>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+    © 2026 LUSAMA FAMILY | Designed by LUKA LUSAMA
+</footer>
+
+<!-- ===== JS SLIDER ===== -->
+<script>
+
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function showSlide(){
+
+    slides.forEach(s => s.classList.remove("active"));
+    slides[index].classList.add("active");
+
+    index++;
+
+    if(index >= slides.length){
+        index = 0;
+    }
+}
+
+setInterval(showSlide, 2000);
+
+</script>
+
+</body>
+</html>
