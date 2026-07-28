@@ -1,7 +1,13 @@
-import { createClient } from '@netlify/neon';
-export default async (req, context) => {
-  const sql = createClient(context);
-  const { name, email, comment } = await req.json();
-  await sql`INSERT INTO comments (name, email, comment) VALUES (${name}, ${email}, ${comment})`;
-  return new Response('OK');
-};
+import { getStore } from '@netlify/blobs';
+
+export default async (req) => {
+  if(req.method !== 'POST') return new Response('Method not allowed', {status: 405});
+  
+  const { name, message, parentId } = await req.json();
+  const store = getStore('comments');
+  const id = Date.now().toString();
+  
+  await store.setJSON(id, { id, name, message, parentId, createdAt: new Date().toISOString() });
+  
+  return new Response(JSON.stringify({success: true}), {status: 200});
+}

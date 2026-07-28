@@ -1,6 +1,11 @@
-import { createClient } from '@netlify/neon';
-export default async (req, context) => {
-  const sql = createClient(context);
-  const comments = await sql`SELECT * FROM comments ORDER BY created_at DESC`;
-  return new Response(JSON.stringify(comments));
-};
+import { getStore } from '@netlify/blobs';
+
+export default async () => {
+  const store = getStore('comments');
+  const { blobs } = await store.list();
+  const comments = await Promise.all(blobs.map(b => store.get(b.key, {type: 'json'})));
+  
+  return new Response(JSON.stringify(comments), {
+    headers: {'Content-Type': 'application/json'}
+  });
+}
