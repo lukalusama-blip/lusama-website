@@ -1,13 +1,12 @@
-import { getStore } from '@netlify/blobs';
+import { getStore } from "@netlify/blobs";
 
 export default async (req) => {
-  if(req.method !== 'POST') return new Response('Method not allowed', {status: 405});
-  
-  const { name, message, parentId } = await req.json();
-  const store = getStore('comments');
-  const id = Date.now().toString();
-  
-  await store.setJSON(id, { id, name, message, parentId, createdAt: new Date().toISOString() });
-  
-  return new Response(JSON.stringify({success: true}), {status: 200});
-}
+  if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+  const body = await req.json();
+  const store = getStore("comments");
+  const key = Date.now().toString();
+  await store.setJSON(key, { ...body, date: new Date().toISOString() });
+  return new Response(JSON.stringify({ success: true }), {
+    headers: { "Content-Type": "application/json" },
+  });
+};
