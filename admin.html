@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><title>Admin - Lusama Family</title>
+<style>body{font-family:Arial;background:#0f3460;color:white;display:flex;justify-content:center;align-items:center;height:100vh}
+.box{background:white;color:black;padding:30px;border-radius:10px;width:350px}
+input,button{width:100%;padding:10px;margin:10px 0}</style></head><body>
+<div class="box">
+<h2>Admin Login</h2>
+<input id="pass" type="password" placeholder="Enter Admin Password">
+<button onclick="login()">Login</button>
+<div id="adminPanel" style="display:none">
+  <h3>Manage Comments</h3>
+  <div id="adminComments"></div>
+  <hr><h3>Change Password</h3>
+  <input id="newPass" type="password" placeholder="New Password">
+  <button onclick="changePass()">Change Password</button>
+</div>
+</div>
+<script>
+let adminLoggedIn = false;
+async function login(){
+  const res = await fetch('/.netlify/functions/admin-login',{method:'POST',body:JSON.stringify({password:document.getElementById('pass').value})});
+  if(res.ok){adminLoggedIn=true;document.getElementById('adminPanel').style.display='block';loadAdminComments()}
+  else alert('Wrong Password')
+}
+async function loadAdminComments(){
+  const res = await fetch('/.netlify/functions/get-comments');
+  const comments = await res.json();
+  document.getElementById('adminComments').innerHTML = comments.map(c=>`
+    <div style="background:#eee;padding:10px;margin:5px 0">
+      ${c.name}: ${c.message} <button onclick="deleteComment('${c.id}')">Delete</button>
+    </div>
+  `).join('');
+}
+async function deleteComment(id){
+  await fetch('/.netlify/functions/add-comments',{method:'POST',body:JSON.stringify({action:'delete',id})});
+  loadAdminComments();
+}
+async function changePass(){
+  await fetch('/.netlify/functions/admin-login',{method:'POST',body:JSON.stringify({action:'change',newPass:document.getElementById('newPass').value})});
+  alert('Password Changed');
+}
+</script></body></html>
