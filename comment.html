@@ -3,90 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lusama Technology - Comments</title>
+  <title>Lusama Family Website - Comments</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; background: #f4f4f4; }
-    nav { display: flex; gap: 15px; justify-content: center; padding: 20px; background: #002366; flex-wrap: wrap; }
-    nav a { color: white; text-decoration: none; padding: 12px 25px; border: 2px solid white; border-radius: 8px; font-weight: bold; transition: 0.3s; }
-    nav a:hover { background: white; color: #002366; }
-    .container { max-width: 900px; margin: 30px auto; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    h1 { text-align: center; color: #002366; margin-bottom: 20px; }
-    .comment-form { margin-bottom: 40px; padding: 20px; background: #eef; border-radius: 10px; }
-    .comment-form input, .comment-form textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
-    .comment-form button { background: #002366; color: white; padding: 12px 30px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; color: #333; }
+
+    /* HERO HEADER */
+    .hero {
+      background: linear-gradient(rgba(0,35,102,0.8), rgba(0,35,102,0.8)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200') center/cover;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h1 { font-size: 48px; margin-bottom: 10px; }
+    .hero p { font-size: 18px; opacity: 0.9; }
+
+    /* NAVIGATION */
+    nav {
+      display: flex; gap: 15px; justify-content: center;
+      padding: 18px; background: #002366; position: sticky; top: 0; z-index: 10;
+    }
+    nav a {
+      color: white; text-decoration: none; padding: 10px 22px;
+      border: 2px solid white; border-radius: 8px; font-weight: bold; transition: 0.3s;
+    }
+    nav a:hover, nav a.active { background: white; color: #002366; }
+
+    /* MAIN CONTENT */
+    .container { max-width: 900px; margin: 40px auto; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+    h2 { color: #002366; margin-bottom: 20px; text-align: center; }
+
+    /* FORM */
+    .comment-form { padding: 25px; background: #eef3ff; border-radius: 10px; margin-bottom: 40px; }
+    .comment-form input, .comment-form textarea {
+      width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 16px;
+    }
+    .comment-form button {
+      background: #002366; color: white; padding: 12px 30px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;
+    }
     .comment-form button:hover { background: #0044aa; }
+
+    /* COMMENTS */
     .comment { background: #f9f9f9; padding: 18px; margin: 15px 0; border-radius: 10px; border-left: 4px solid #002366; }
-    .comment p { margin: 8px 0; line-height: 1.5; }
     .comment .meta { color: #555; font-size: 14px; }
-    .comment-actions { margin-top: 10px; }
-    .comment-actions button { background: #ddd; border: none; padding: 8px 15px; cursor: pointer; border-radius: 6px; margin-right: 8px; }
-    .reply-box { margin-top: 15px; margin-left: 30px; padding: 15px; background: #fff; border-radius: 8px; border: 1px dashed #ccc; }
-    .reply-box input, .reply-box textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
-    .reply-box button { background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    .comment-actions { margin-top: 10px; display: flex; gap: 10px; }
+    .comment-actions button { padding: 7px 14px; border: none; cursor: pointer; border-radius: 6px; font-weight: bold; }
+    .btn-reply { background: #28a745; color: white; }
+    .btn-delete { background: #dc3545; color: white; display: none; } /* itaonekana kwa admin tu */
+    .reply-box { margin-top: 15px; margin-left: 30px; padding: 15px; background: #fff; border-radius: 8px; border: 1px dashed #ccc; display: none; }
     .replies { margin-left: 30px; border-left: 3px solid #002366; padding-left: 15px; margin-top: 10px; }
-    .loading { text-align: center; padding: 20px; color: #666; }
+
+    /* ADMIN LOGIN */
+    .admin-login { text-align: center; margin-bottom: 20px; }
+    .admin-login input { padding: 8px; border-radius: 5px; border: 1px solid #ccc; }
+    .admin-login button { padding: 8px 15px; background: #ffc107; border: none; border-radius: 5px; cursor: pointer; }
+
+    /* FOOTER */
+    footer {
+      background: #002366; color: white; text-align: center;
+      padding: 30px 20px; margin-top: 50px;
+    }
+    footer p { opacity: 0.8; }
   </style>
 </head>
 <body>
 
+<!-- HERO HEADER -->
+<section class="hero">
+  <h1>Lusama Family Website</h1>
+  <p>Welcome to our Family Comments Page. Share your thoughts with us ❤️</p>
+</section>
+
+<!-- NAVIGATION -->
 <nav>
-  <a href="/">Home</a>
-  <a href="/about.html">About</a>
-  <a href="/comment.html">Comments</a>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="info.html">info</a>
+  <a href="comment.html" class="active">Comments</a>
 </nav>
 
 <div class="container">
-  <h1>Leave a Comment</h1>
+  <h2>Head Comments Page</h2>
 
+  <!-- ADMIN LOGIN -->
+  <div class="admin-login">
+    <input type="password" id="admin-pass" placeholder="Admin Password">
+    <button onclick="loginAdmin()">Admin Login</button>
+  </div>
+
+  <!-- FOMU YA COMMENT -->
   <div class="comment-form">
     <input type="text" id="name" placeholder="Your Name" required>
-    <input type="text" id="region" placeholder="Your Region / Country" required>
+    <input type="text" id="region" placeholder="Region / Country" required>
     <textarea id="text" placeholder="Write your comment..." rows="4" required></textarea>
     <button onclick="submitComment()">Post Comment</button>
   </div>
 
   <h2>All Comments</h2>
-  <div id="comments-list" class="loading">Loading comments...</div>
+  <div id="comments-list">Loading comments...</div>
 </div>
+
+<!-- HERO FOOTER -->
+<footer>
+  <h3>Lusama Family Website</h3>
+  <p>© 2026 Lusama Technology. All Rights Reserved. | Family, Unity, Progress</p>
+</footer>
 
 <script>
 const API_URL = '/.netlify/functions';
+let isAdmin = false;
+const ADMIN_PASSWORD = "lusama123"; // Badilisha password yako hapa
 
-// PAKIA COMMENTS
-async function loadComments() {
-  try {
-    const res = await fetch(`${API_URL}/get-comments`);
-    const comments = await res.json();
-    if(comments.length === 0) {
-      document.getElementById('comments-list').innerHTML = '<p class="loading">No comments yet. Be the first!</p>';
-      return;
-    }
-    document.getElementById('comments-list').innerHTML = buildComments(comments, null);
-  } catch(e) {
-    document.getElementById('comments-list').innerHTML = '<p style="color:red;">Error loading comments</p>';
+// ADMIN LOGIN
+function loginAdmin() {
+  const pass = document.getElementById('admin-pass').value;
+  if(pass === ADMIN_PASSWORD) {
+    isAdmin = true;
+    alert('Admin Logged In! Delete buttons are now visible.');
+    loadComments();
+  } else {
+    alert('Wrong Password');
   }
 }
 
-// JENGA COMMENTS + REPLIES
+// LOAD COMMENTS
+async function loadComments() {
+  const res = await fetch(`${API_URL}/get-comments`);
+  const comments = await res.json();
+  document.getElementById('comments-list').innerHTML = comments.length 
+    ? buildComments(comments, null) 
+    : '<p>No comments yet.</p>';
+}
+
+// BUILD COMMENTS
 function buildComments(comments, parentId) {
   return comments
    .filter(c => c.parentId == parentId)
    .map(c => `
-      <div class="comment">
+      <div class="comment" id="comment-${c.id}">
         <p class="meta"><b>${c.name}</b> from ${c.region} • ${new Date(c.date).toLocaleString()}</p>
         <p>${c.text}</p>
         <div class="comment-actions">
-          <button onclick="toggleReply('${c.id}')">Reply</button>
+          <button class="btn-reply" onclick="toggleReply('${c.id}')">Reply</button>
+          <button class="btn-delete" id="del-${c.id}" onclick="deleteComment('${c.id}')">Delete</button>
         </div>
-        <div class="reply-box" id="reply-box-${c.id}" style="display:none;">
+        <div class="reply-box" id="reply-box-${c.id}">
           <input type="text" id="reply-name-${c.id}" placeholder="Your Name">
           <textarea id="reply-text-${c.id}" placeholder="Write your reply..." rows="2"></textarea>
           <button onclick="submitReply('${c.id}')">Send Reply</button>
         </div>
         <div class="replies">${buildComments(comments, c.id)}</div>
       </div>
-    `).join('');
+    `).join('').replace(/display: none/g, isAdmin ? 'display: inline-block' : 'display: none');
 }
 
 function toggleReply(id) {
@@ -94,35 +162,35 @@ function toggleReply(id) {
   box.style.display = box.style.display === 'none' ? 'block' : 'none';
 }
 
-// TUMA COMMENT
+// SUBMIT COMMENT
 async function submitComment() {
-  const name = document.getElementById('name').value;
-  const region = document.getElementById('region').value;
-  const text = document.getElementById('text').value;
-  if(!name || !region || !text) return alert('Please fill all fields');
-  
-  await fetch(`${API_URL}/add-comments`, { 
-    method: 'POST', 
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({name, region, text, parentId: null}) 
-  });
-  document.getElementById('name').value = '';
-  document.getElementById('region').value = '';
-  document.getElementById('text').value = '';
+  const data = {
+    name: document.getElementById('name').value,
+    region: document.getElementById('region').value,
+    text: document.getElementById('text').value,
+    parentId: null
+  };
+  await fetch(`${API_URL}/add-comments`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
   loadComments();
 }
 
-// TUMA REPLY
+// SUBMIT REPLY
 async function submitReply(parentId) {
-  const name = document.getElementById(`reply-name-${parentId}`).value;
-  const text = document.getElementById(`reply-text-${parentId}`).value;
-  if(!name || !text) return alert('Please fill all fields');
-  
-  await fetch(`${API_URL}/add-comments`, { 
-    method: 'POST', 
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({name, region: '', text, parentId}) 
-  });
+  const data = {
+    name: document.getElementById(`reply-name-${parentId}`).value,
+    region: '',
+    text: document.getElementById(`reply-text-${parentId}`).value,
+    parentId: parentId
+  };
+  await fetch(`${API_URL}/add-comments`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
+  loadComments();
+}
+
+// DELETE COMMENT - ADMIN ONLY
+async function deleteComment(id) {
+  if(!isAdmin) return alert('Admin only');
+  if(!confirm('Delete this comment?')) return;
+  await fetch(`${API_URL}/delete-comment?id=${id}`, { method: 'DELETE' });
   loadComments();
 }
 
