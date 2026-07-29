@@ -1,12 +1,10 @@
 import { getStore } from "@netlify/blobs";
-
-export default async () => {
+export default async (req) => {
   const store = getStore("comments");
-  const { blobs } = await store.list();
-  const comments = await Promise.all(
-    blobs.map(async (blob) => await store.get(blob.key, { type: "json" }))
-  );
-  return new Response(JSON.stringify(comments.reverse()), {
-    headers: { "Content-Type": "application/json" },
-  });
+  const data = await req.json();
+  const comment = { id: Date.now().toString(), ...data, date: new Date().toISOString() };
+  const comments = await store.get("all", { type: "json" }) || [];
+  comments.push(comment);
+  await store.set("all", JSON.stringify(comments));
+  return new Response(JSON.stringify({success: true}));
 };
